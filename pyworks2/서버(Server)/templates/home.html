@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}"> 
+</head>
+<body>
+    <header>
+        <h1>우리반 방명록</h1>
+    </header>
+    <main>
+        <form method="POST">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+            <label for="msg">Message:</label>
+            <input type="text" id="msg" name="msg" required>
+            <button>남기기</button>
+        </form>
+        <p>지금까지 {{ posts|length }}개의 글이 있습니다.</p>
+        <ul>
+          {% for post in posts %}
+            <li>
+              <strong>{{ post.name }}</strong> - {{ post.time }}
+              <p>{{ post.msg }}</p>
+            </li>
+          {% endfor %}
+        </ul>
+    </main>
+    <footer>
+        <p>&copy; 2024 My Website</p>
+    </footer> 
+</body>
+</html>
